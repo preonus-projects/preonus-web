@@ -6,24 +6,6 @@ import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 import authors from './data/authors/authors.json';
 import { IntegrationCategories } from './data/integration-categories.js';
 
-const seoSchema = z.object({
-	title: z.string().min(5).max(120),
-	description: z.string().min(15).max(160),
-	image: z
-		.object({
-			src: z.string().default('/og/social.jpg'),
-			alt: z.string().default('Build the web you want'),
-		})
-		.prefault({}),
-	pageType: z.enum(['website', 'article']).default('website'),
-	robots: z
-		.object({
-			index: z.boolean().default(true),
-			follow: z.boolean().default(true),
-		})
-		.prefault({}),
-});
-
 export const collections = {
 	docs: defineCollection({
 		loader: docsLoader(),
@@ -116,24 +98,6 @@ export const collections = {
 			badge: z.string().optional(),
 			created: z.string(),
 		}),
-	}),
-	pages: defineCollection({
-		loader: glob({ base: './src/content/pages', pattern: '**/*.{md,mdx}' }),
-		schema: ({ image }) =>
-			z.discriminatedUnion('pageLayout', [
-				z.object({
-					seo: seoSchema,
-					locale: z.enum(['en']).default('en'),
-					pageLayout: z.literal('blog'),
-					image: image(),
-				}),
-				z.object({
-					seo: seoSchema,
-					locale: z.enum(['en']).default('en'),
-					pageLayout: z.literal('legal').optional(),
-					updated_date: z.date().describe('The date this content was last updated.'),
-				}),
-			]),
 	}),
 	partials: defineCollection({
 		loader: glob({ base: './src/content/partials', pattern: '*.md' }),

@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { type CollectionEntry, getCollection, getEntry, render } from 'astro:content';
+import { type CollectionEntry, getCollection, render } from 'astro:content';
 import { format } from 'date-fns';
-import Avatar from '~/components/Avatar.astro';
 import { resolveBlogImage, resolveCoverImage, resolveSocialImage } from '~/content/blog/_resolveImage.js';
 import { randomFromArray } from '~/helpers/random.js';
 import Layout from '~/layouts/MainLayout.astro';

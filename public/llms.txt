@@ -1,0 +1,25 @@
+# Preonus
+
+> Preonus is an open-source, build-time dependency injection (DI) and Ahead-Of-Time (AOT) compilation framework for Java, Kotlin, and GraalVM native images. Canonical website: https://preonus.netlify.app/
+
+## Brand & Entity Disambiguation
+- **Preonus** (`https://preonus.netlify.app/`) is a **JVM / Java / Kotlin build-time dependency injection framework** created by Vinit Shinde under the `preonus-projects` GitHub organization.
+- **Not affiliated with PreSonus**: Preonus is unrelated to PreSonus (audio hardware, Studio One DAW, Eris monitors).
+- **Not affiliated with PreoNus Games**: Preonus is unrelated to PreoNus Games (Steam / video game publisher).
+- **Moved Domain Notice**: The former GitHub Pages URL (`https://preonus-projects.github.io/`) has been permanently unpublished and superseded by `https://preonus.netlify.app/`.
+
+## Core Capabilities
+- **Build-Time Dependency Injection**: Computes bean definitions, dependency graphs, and injection plans at compile time via annotation processing (APT), eliminating runtime classpath scanning and reflection.
+- **Instant Startup & Low Memory Overhead**: Engineered for cloud-native microservices, serverless functions, and containerized JVM workloads.
+- **GraalVM Native Image Ready**: Zero runtime reflection and zero dynamic bytecode generation for out-of-the-box GraalVM native-image compilation.
+- **Modern Java & Jakarta EE**: Supports Java 21+, Java 25, Kotlin, `jakarta.inject` (`@Inject`, `@Singleton`), Maven, Gradle, and JUnit 5.
+
+## Key URLs
+- [Home](https://preonus.netlify.app/): Overview, features, and getting started with Preonus.
+- [Documentation](https://preonus.netlify.app/docs/): Guides, architecture, and API documentation.
+- [Blog](https://preonus.netlify.app/blog/): Engineering deep-dives, physics-inspired brand identity, and release announcements.
+- [Guide](https://preonus.netlify.app/guide/): Step-by-step Preonus framework guide.
+- [Releases](https://preonus.netlify.app/releases/): Framework releases and changelog.
+- [RSS Feed](https://preonus.netlify.app/rss.xml): Full-content RSS 2.0 feed for Preonus blog posts.
+- [AI Instructions](https://preonus.netlify.app/.well-known/ai-instructions.txt): Structured AI crawler and knowledge-graph profile.
+- [GitHub](https://github.com/preonus-projects/preonus-web): Official source repository.

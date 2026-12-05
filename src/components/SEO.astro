@@ -7,6 +7,7 @@ export type SEOMetadata = {
 	name: string;
 	title: string;
 	description: string;
+	keywords?: string | string[];
 	image: Image;
 	canonicalURL?: URL | string | null;
 	locale?: string;
@@ -27,6 +28,7 @@ const {
 	name,
 	title,
 	description,
+	keywords,
 	image,
 	locale = 'en_US',
 	canonicalURL = new URL(Astro.url.pathname, Astro.site),
@@ -77,15 +79,40 @@ const webpageId = `${formattedCanonical}#webpage`;
 const cleanText = (val: string) => val.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 const cleanTitle = cleanText(title);
 const cleanDesc = cleanText(description);
+const defaultKeywords = [
+	'Preonus',
+	'Preonus framework',
+	'Preonus Java',
+	'Preonus DI',
+	'build-time dependency injection',
+	'Java dependency injection',
+	'Kotlin DI framework',
+	'Ahead-of-Time compilation',
+	'GraalVM native image',
+	'zero reflection DI',
+	'Jakarta Inject',
+];
+const keywordList = Array.isArray(keywords)
+	? keywords
+	: keywords
+		? keywords.split(',').map((k) => k.trim()).filter(Boolean)
+		: defaultKeywords;
+const keywordsContent = keywordList.join(', ');
 
-// Schema.org WebSite, SoftwareApplication & WebPage Graph for Rich Snippets & GEO LLMs
+const disambiguationText =
+	'Preonus (https://preonus.netlify.app/) is an open-source Java and Kotlin build-time dependency injection (DI) and Ahead-Of-Time (AOT) compilation framework. It is unrelated to PreSonus (audio hardware/Studio One) and unrelated to PreoNus Games (video game publisher).';
+
+// Schema.org WebSite, SoftwareApplication, Organization & WebPage Graph for Rich Snippets & GEO LLMs
 const globalSchemaGraph: Record<string, unknown>[] = [
 	{
 		'@type': 'WebSite',
 		'@id': websiteId,
 		url: homeUrl,
 		name: name || 'Preonus',
-		description: 'Preonus is the build-time dependency injection framework for instant-startup Java applications and GraalVM native images.',
+		alternateName: ['Preonus Framework', 'Preonus DI', 'Preonus Java'],
+		description:
+			'Preonus is the build-time dependency injection framework for instant-startup Java, Kotlin, and GraalVM native image applications.',
+		keywords: keywordsContent,
 		inLanguage: 'en-US',
 		publisher: { '@id': orgId },
 	},
@@ -93,14 +120,24 @@ const globalSchemaGraph: Record<string, unknown>[] = [
 		'@type': 'SoftwareApplication',
 		'@id': `${homeUrl}#software`,
 		name: 'Preonus',
+		alternateName: ['Preonus Framework', 'Preonus DI', 'Preonus Java'],
 		applicationCategory: 'DeveloperApplication',
+		applicationSubCategory: 'Dependency Injection Framework',
 		operatingSystem: 'Cross-platform',
+		programmingLanguage: ['Java', 'Kotlin'],
+		runtimePlatform: ['JVM', 'GraalVM Native Image'],
+		softwareVersion: '1.0.0',
+		codeRepository: 'https://github.com/preonus-projects/preonus-web',
+		license: 'https://github.com/preonus-projects/preonus-web/blob/main/LICENSE',
 		offers: {
 			'@type': 'Offer',
 			price: '0',
 			priceCurrency: 'USD',
 		},
-		description: 'A build-time dependency injection framework designed for ultra-fast Java startup and Ahead-Of-Time (AOT) compilation.',
+		description:
+			'A build-time dependency injection framework designed for ultra-fast Java startup, Ahead-Of-Time (AOT) compilation, and GraalVM native images.',
+		disambiguatingDescription: disambiguationText,
+		keywords: keywordsContent,
 		url: homeUrl,
 		author: { '@id': orgId },
 	},
@@ -108,9 +145,30 @@ const globalSchemaGraph: Record<string, unknown>[] = [
 		'@type': 'Organization',
 		'@id': orgId,
 		name: 'Preonus',
+		alternateName: ['Preonus Framework', 'preonus-projects'],
 		url: homeUrl,
+		logo: {
+			'@type': 'ImageObject',
+			url: `${homeUrl}preonus-gradient-full.svg`,
+		},
+		description:
+			'Open-source organization behind Preonus, a build-time dependency injection framework for Java and Kotlin.',
+		disambiguatingDescription: disambiguationText,
+		founder: {
+			'@type': 'Person',
+			name: 'Vinit Shinde',
+		},
+		knowsAbout: [
+			'Java',
+			'Kotlin',
+			'Dependency Injection',
+			'Ahead-of-Time Compilation',
+			'GraalVM Native Image',
+			'Annotation Processing',
+		],
 		sameAs: [
 			'https://github.com/preonus-projects',
+			'https://github.com/preonus-projects/preonus-web',
 			'https://www.linkedin.com/company/preonus',
 		],
 	},
@@ -121,6 +179,7 @@ const globalSchemaGraph: Record<string, unknown>[] = [
 		name: cleanTitle,
 		description: cleanDesc,
 		isPartOf: { '@id': websiteId },
+		about: { '@id': `${homeUrl}#software` },
 		inLanguage: 'en-US',
 		primaryImageOfPage: {
 			'@type': 'ImageObject',
@@ -142,6 +201,9 @@ const jsonLd = JSON.stringify({
 {/* Page Metadata */}
 {formattedCanonical && <link rel="canonical" href={formattedCanonical} />}
 <meta name="description" content={cleanDesc} />
+<meta name="keywords" content={keywordsContent} />
+<meta name="author" content="Preonus" />
+<meta name="application-name" content="Preonus" />
 
 {/* OpenGraph Tags */}
 <meta property="og:title" content={og.title} />

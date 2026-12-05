@@ -1,7 +1,6 @@
 ---
 import { type CollectionEntry, getCollection } from 'astro:content';
 import type { GetStaticPathsOptions, Page } from 'astro';
-import { Icon } from 'astro-icon/components';
 import Pagination from '~/components/Pagination.astro';
 import SidebarLayout from '~/components/SidebarLayout.astro';
 import SidebarPanel from '~/components/SidebarPanel.astro';
@@ -36,9 +35,9 @@ const featuredPosts = [
 ---
 
 <Layout
-	title="Preonus blog"
-	description="News, deep-dives, and updates from the Preonus ecosystem."
-	image={{ src: '/og/blog.jpg', alt: 'Preonus blog' }}
+	title="Preonus Blog"
+	description="Engineering deep-dives, build-time dependency injection architecture, GraalVM native image insights, and updates from Preonus."
+	image={{ src: '/og/blog.png', alt: 'The Preonus Blog' }}
 >
 	<div class="lg:py-18 grid-container relative py-12 sm:py-14 md:py-16 xl:py-20">
 		<div class="bleed-full bg-grid absolute inset-0"></div>
@@ -74,7 +73,6 @@ const featuredPosts = [
 					<li>
 						<BlogPostPreview
 							post={post}
-							isCaseStudy={'isCaseStudy' in post.data}
 							imageLoading={index === 0 ? 'eager' : 'lazy'}
 						/>
 					</li>

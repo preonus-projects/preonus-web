@@ -13,6 +13,7 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
     site: 'https://preonus.netlify.app',
     output: 'static',
+    compressHTML: true,
     prefetch: true,
     integrations: [
         tailwind({ applyBaseStyles: false }),
@@ -82,6 +83,19 @@ export default defineConfig({
         domains: ['v1.screenshot.11ty.dev', 'storage.googleapis.com', 'avatars.githubusercontent.com'],
     },
     vite: {
+        build: {
+            rollupOptions: {
+                onwarn(warning, warn) {
+                    if (
+                        warning.code === 'MODULE_LEVEL_DIRECTIVE' &&
+                        warning.id?.includes('hast-util-select')
+                    ) {
+                        return;
+                    }
+                    warn(warning);
+                },
+            },
+        },
         ssr: {
             noExternal: ['smartypants'],
         },
@@ -91,11 +105,8 @@ export default defineConfig({
                 'astro-icon > @iconify/utils > debug',
                 'astro-expressive-code/components',
                 'astro-expressive-code>hast-util-select',
-                'astro-expressive-code>rehype',
                 'astro-expressive-code>unist-util-visit',
-                'astro-expressive-code>rehype-format',
                 'astro-expressive-code>hastscript',
-                'astro-expressive-code>hast-util-from-html',
                 'astro-expressive-code>hast-util-to-string',
                 'astro-expressive-code>@expressive-code/core>postcss',
                 'astro-expressive-code>@expressive-code/core>postcss-nested',

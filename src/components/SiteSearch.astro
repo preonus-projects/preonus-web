@@ -126,6 +126,10 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 
 			if (!trigger || !dialog || !input || !resultsEl) return;
 
+			const searchDialog = dialog;
+			const searchInput = input;
+			const searchResults = resultsEl;
+
 			let activeIndex = 0;
 			let currentItems: SearchEntry[] = [];
 
@@ -134,11 +138,11 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 				activeIndex = 0;
 
 				if (!items.length) {
-					resultsEl.innerHTML = `<div class="preonus-search-empty">No matching results found for "${escapeHtml(query)}".</div>`;
+					searchResults.innerHTML = `<div class="preonus-search-empty">No matching results found for "${escapeHtml(query)}".</div>`;
 					return;
 				}
 
-				resultsEl.innerHTML = items
+				searchResults.innerHTML = items
 					.map(
 						(item, idx) => `
 						<a href="${item.url}" class="preonus-search-item ${idx === 0 ? 'is-active' : ''}" data-search-idx="${idx}">
@@ -155,7 +159,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 			function updateActive(next: number) {
 				if (!currentItems.length) return;
 				activeIndex = (next + currentItems.length) % currentItems.length;
-				resultsEl.querySelectorAll('.preonus-search-item').forEach((el, i) => {
+				searchResults.querySelectorAll('.preonus-search-item').forEach((el, i) => {
 					el.classList.toggle('is-active', i === activeIndex);
 					if (i === activeIndex) el.scrollIntoView({ block: 'nearest' });
 				});
@@ -207,10 +211,10 @@ const base = import.meta.env.BASE_URL.endsWith('/')
 			}
 
 			function openModal() {
-				dialog.showModal();
-				input.value = '';
+				searchDialog.showModal();
+				searchInput.value = '';
 				runSearch('');
-				requestAnimationFrame(() => input.focus());
+				requestAnimationFrame(() => searchInput.focus());
 			}
 
 			trigger.addEventListener('click', openModal);

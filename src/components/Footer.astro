@@ -1,7 +1,5 @@
 ---
-import { Icon } from 'astro-icon/components';
 import siteInfo from '~/data/site-info.js';
-import NewsLetterSignup from './NewsLetterSignup.astro';
 import SocialLinks from './SocialLinks.astro';
 
 interface Props {
@@ -52,7 +50,6 @@ const groups: LinkGroup[] = [
 	{
 		title: 'Legal',
 		links: [
-			{ label: 'Contributor License Agreement', href: `${base}telemetry/` },
 			{ label: 'Logos', href: `${base}logos/` }
 		],
 	},

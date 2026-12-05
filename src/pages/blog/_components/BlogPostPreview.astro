@@ -4,7 +4,6 @@ import { format } from 'date-fns';
 import { resolveCoverImage } from '~/content/blog/_resolveImage.js';
 
 export type Props = {
-	isCaseStudy: boolean;
 	post: {
 		id: string;
 		data: {
@@ -17,7 +16,7 @@ export type Props = {
 	imageLoading: 'lazy' | 'eager';
 };
 
-const { post, isCaseStudy, imageLoading } = Astro.props;
+const { post, imageLoading } = Astro.props;
 
 const image = await resolveCoverImage(post);
 ---

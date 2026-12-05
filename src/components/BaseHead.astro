@@ -9,6 +9,7 @@ export type Props = {
 	title?: string;
 	rawTitle?: string;
 	description?: string;
+	keywords?: string | string[];
 	image?: { src: string; alt: string };
 	canonicalURL?: URL | null;
 	pageType?: 'website' | 'article';
@@ -19,6 +20,7 @@ const twitterHandle = undefined;
 const {
 	rawTitle,
 	description = siteInfo.description,
+	keywords = siteInfo.keywords,
 	image = siteInfo.image,
 	canonicalURL = new URL(Astro.request.url, Astro.site),
 	pageType = 'website',
@@ -39,6 +41,7 @@ const resolvedImage = {
 <meta name="theme-color" content="#8D46E7" />
 
 <!-- Fathom - beautiful, simple website analytics -->
+<link rel="dns-prefetch" href="https://cdn.usefathom.com" />
 <script is:inline src="https://cdn.usefathom.com/script.js" data-site="EZBHTSIG" defer></script>
 
 <!-- Low Priority Global Metadata -->
@@ -50,6 +53,12 @@ const resolvedImage = {
 <link
 	rel="alternate"
 	type="text/plain"
+	href="/llms.txt"
+	title="Preonus LLMs.txt"
+/>
+<link
+	rel="alternate"
+	type="text/plain"
 	href="/.well-known/ai-instructions.txt"
 	title="Preonus AI Instructions and Architecture Context"
 />
@@ -58,6 +67,7 @@ const resolvedImage = {
 	name={siteInfo.name}
 	title={title}
 	description={description}
+	keywords={keywords}
 	image={resolvedImage}
 	twitter={{ handle: twitterHandle }}
 	og={{ type: pageType }}

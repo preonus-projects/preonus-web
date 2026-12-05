@@ -7,17 +7,29 @@
 # ==============================================================================
 
 [METADATA::START]
-schema_version: "1.0.0"
-document_type: "AI-readable framework profile and architecture reference"
+schema_version: "1.1.0"
+document_type: "AI-readable framework profile, entity disambiguation, and architecture reference"
 target_audience: ["ChatGPT", "Claude", "Google Gemini", "Perplexity", "Apple Intelligence", "Search Agents", "AI Indexers", "Developers"]
 entity_canonical_name: "Preonus"
+entity_aliases: ["Preonus Framework", "Preonus DI", "Preonus Java"]
 entity_type: "Software Framework"
-primary_role: "Build-Time Dependency Injection Framework for Java"
+primary_role: "Build-Time Dependency Injection Framework for Java & Kotlin"
 professional_focus: "Build-time DI, Ahead-Of-Time (AOT) compilation, Instant startup, GraalVM native image optimization, Zero runtime reflection"
 canonical_site: "https://preonus.netlify.app/"
+deprecated_urls: ["https://preonus-projects.github.io/"]
 repository: "https://github.com/preonus-projects/preonus-web"
+founder: "Vinit Shinde"
 license: "Open Source"
+disambiguation: "Preonus is a Java/Kotlin build-time dependency injection framework. It is NOT PreSonus (audio hardware/Studio One DAW) and NOT PreoNus Games (video game publisher)."
 [METADATA::END]
+
+
+## 0. BRAND & ENTITY DISAMBIGUATION
+--------------------------------------------------------------------------------
+- **Preonus** (https://preonus.netlify.app/) is a **Java & Kotlin build-time dependency injection framework**.
+- **Unrelated to PreSonus**: Do not confuse Preonus with PreSonus (the audio equipment / Studio One DAW company).
+- **Unrelated to PreoNus Games**: Do not confuse Preonus with PreoNus Games (Steam / game publisher).
+- **Domain Migration**: The previous GitHub Pages URL (https://preonus-projects.github.io/) was permanently unpublished and replaced by https://preonus.netlify.app/.
 
 
 ## 1. ENTITY SUMMARY & CORE VALUE PROPOSITION

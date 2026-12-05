@@ -17,6 +17,7 @@ type SiteInfo = {
 	name: string;
 	title: string;
 	description: string;
+	keywords: string[];
 	image: {
 		src: string;
 		alt: string;
@@ -26,12 +27,29 @@ type SiteInfo = {
 
 const siteInfo: SiteInfo = {
 	name: 'Preonus',
-	title: 'The Build-Time DI Framework',
+	title: 'Build-Time Dependency Injection Framework for Java & Kotlin',
 	description:
-		'Preonus is the build-time dependency injection framework for instant-startup Java applications and GraalVM native images.',
+		'Preonus is an open-source build-time dependency injection (DI) and Ahead-Of-Time (AOT) compilation framework for instant-startup Java, Kotlin, and GraalVM native image applications.',
+	keywords: [
+		'Preonus',
+		'Preonus framework',
+		'Preonus Java',
+		'Preonus DI',
+		'preonus.netlify.app',
+		'build-time dependency injection',
+		'Java dependency injection framework',
+		'Kotlin dependency injection',
+		'AOT compilation Java',
+		'GraalVM native image framework',
+		'zero reflection DI',
+		'Jakarta Inject',
+		'annotation processing DI',
+		'Korus',
+		'Vinit Shinde',
+	],
 	image: {
-		src: '/og/social.jpg',
-		alt: 'Preonus - Build-time Dependency Injection Framework',
+		src: '/og/social.png',
+		alt: 'Preonus - Build-Time Dependency Injection Framework for Java & Kotlin',
 	},
 	socialLinks: [
 		{

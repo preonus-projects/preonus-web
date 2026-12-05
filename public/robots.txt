@@ -6,7 +6,8 @@
 # Sitemaps
 Sitemap: https://preonus.netlify.app/sitemap-index.xml
 
-# Machine-Readable AI Knowledge Graph & Directive Portal
+# Machine-Readable AI Knowledge Graph & Directive Portal (GEO)
+# LLMs.txt: https://preonus.netlify.app/llms.txt
 # AI Instructions: https://preonus.netlify.app/.well-known/ai-instructions.txt
 
 # ------------------------------------------------------------------------------
@@ -21,6 +22,7 @@ User-agent: DuckDuckBot
 User-agent: Baiduspider
 User-agent: YandexBot
 Allow: /
+Allow: /llms.txt
 Allow: /.well-known/
 Allow: /.well-known/ai-instructions.txt
 Disallow: /*.json$
@@ -34,6 +36,7 @@ User-agent: Google-CloudVertexBot
 User-agent: Gemini-Deep-Research
 User-agent: GPTBot
 User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
 User-agent: ClaudeBot
 User-agent: Claude-Web
 User-agent: anthropic-ai
@@ -42,6 +45,7 @@ User-agent: Applebot-Extended
 User-agent: Bytespider
 User-agent: CCBot
 Allow: /
+Allow: /llms.txt
 Allow: /.well-known/
 Allow: /.well-known/ai-instructions.txt
 

@@ -12,7 +12,9 @@ import CardLabel from '../CardLabel.astro';
 </Card>
 
 <script>
-	import Chart from 'chart.js/auto';
+	import { Chart, BubbleController, PointElement, LinearScale, Tooltip, Legend } from 'chart.js';
+
+	Chart.register(BubbleController, PointElement, LinearScale, Tooltip, Legend);
 
 	Chart.defaults.borderColor = '#545864';
 	Chart.defaults.color = '#bdbfc7';
